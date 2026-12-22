@@ -32,6 +32,7 @@ CDT pin: `waxteam/cdt:v5.0.3wax02-v4.1.0`. Audit 0/0. **Not deployed.** This tem
 | Guide | Purpose |
 |-------|---------|
 | [docs/TEMPLATE-WALKTHROUGH.md](docs/TEMPLATE-WALKTHROUGH.md) | Mental model, fork checklist |
+| [NOTIFY.md](NOTIFY.md) | Deposit notify: first_receiver, token code, symbol |
 | [EDUCATION.md](EDUCATION.md) | What was executed |
 | [SECURITY.md](SECURITY.md) | Auth / input / arithmetic checklist |
 | [INTEGER-SAFETY.md](INTEGER-SAFETY.md) | Bounds and overflow |
@@ -46,6 +47,8 @@ CDT pin: `waxteam/cdt:v5.0.3wax02-v4.1.0`. Audit 0/0. **Not deployed.** This tem
 
 - `nextPings(null)` is 1. `nextPings(4)` is 5. `nextPings(4294967295)` is refused.
 - `shouldHandleNotify` is true only when the contract is the first receiver and the transfer is not outgoing from itself.
+- `acceptDeposit` also requires `to === contract`, allowlisted token code (default `eosio.token`), and the expected symbol.
+- Memo is never an action name (`refusesMemoAsActionName`).
 - Admin may pause. Admin or `eosio.msig` may unpause. Non-admin cannot pause.
 - `client/ping-action.ts` returns an **unsigned** action body (no broadcast).
 - Production wasm lives in `wax-contract-compiler`; `.github/workflows/cdt.yml` here is educational and was not dispatched.
