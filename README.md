@@ -1,9 +1,9 @@
-# Antelope contract template (TypeScript rules + production mirrors)
+# Antelope contract template (TypeScript rules + recorded compile hashes)
 
 > **Role:** Scaffold for small WAX/Antelope education contracts  
 > **Vault:** `px-contract-examples-vault` (private; not this public course)
 
-**Goal:** Layout for a micro-contract example with **executed TypeScript invariants**, unsigned client action body, and pointers to **production wasm** in `wax-contract-compiler`. **Nothing in this repo is deployed.**
+**Goal:** Layout for a micro-contract example with **executed TypeScript invariants**, unsigned client action body, and recorded wasm hashes from compile runs in the private `wax-contract-compiler` tree. **Nothing in this repo is deployed.**
 
 ---
 
@@ -22,7 +22,7 @@ CDT pin: `waxteam/cdt:v5.0.3wax02-v4.1.0`. Audit 0/0. **Not deployed.** This tem
 | Repo | Role |
 | --- | --- |
 | **This repo** | TypeScript rules + scaffold + unsigned action body |
-| **wax-contract-compiler** | Production CDT builds |
+| **wax-contract-compiler** | Private CDT compile tree that recorded the hashes above |
 | **px-ci-cdt-deterministic-compiler** | Educational reusable workflow (not the day-to-day pipeline) |
 
 ---
@@ -51,7 +51,8 @@ CDT pin: `waxteam/cdt:v5.0.3wax02-v4.1.0`. Audit 0/0. **Not deployed.** This tem
 - Memo is never an action name (`refusesMemoAsActionName`).
 - Admin may pause. Admin or `eosio.msig` may unpause. Non-admin cannot pause.
 - `client/ping-action.ts` returns an **unsigned** action body (no broadcast).
-- Production wasm lives in `wax-contract-compiler`; `.github/workflows/cdt.yml` here is educational and was not dispatched.
+- The recorded wasm hashes in the table above come from earlier compile runs in the private `wax-contract-compiler` tree.
+- This repo's own CI (`.github/workflows/ci.yml`) now also compiles `contracts/pxexample/pxexample.cpp` and `contracts/src/px_template.cpp` with the pinned CDT image through the public [pixel-journey-standards](https://github.com/pixel-journey/pixel-journey-standards/blob/reusable-ci-v1.1.0/.github/workflows/reusable-antelope-contract-compile.yml) compile workflow (`reusable-ci-v1.1.0`). Compiling does not deploy anything. `.github/workflows/cdt.yml` here is educational and was not dispatched.
 
 ---
 
@@ -70,7 +71,8 @@ Runs the TypeScript rules. Does **not** download CDT.
 | Path | Role |
 | --- | --- |
 | `invariants/` | ping, notification hygiene, pause |
-| `contracts/pxexample/` | Ping counter C++ (mirrored; production-compiled elsewhere) |
+| `contracts/pxexample/` | Ping counter C++ (same source compiled in the private compiler tree; not deployed) |
+| `contracts/src/px_template.cpp` | Pause/unpause C++ template, compiled by this repo's CI; not deployed |
 | `client/ping-action.ts` | Unsigned action body |
 | Companion `*.md` | Shared engineering checklists |
 
@@ -85,4 +87,4 @@ Pass rules: one focused rule set under `npm test`; unsigned ≠ broadcast; no fa
 
 ---
 
-*pxexample (22), pxguard (24), pxnotify (25) — production mirrors in wax-contract-compiler.*
+*pxexample (22), pxguard (24), pxnotify (25): compile runs recorded in the private wax-contract-compiler tree. Not deployed.*
